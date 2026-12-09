@@ -3,7 +3,7 @@
 
 **Status:** Initial planning  
 **Document language:** English  
-**Project type:** Constructed language (conlang)  
+**Project type:** Constructed language (Apotelex)  
 **Primary objective:** Develop a precise, systematic, accessible, and logically structured language.
 
 ---
@@ -469,198 +469,301 @@ No decision to incorporate Finnish structures should be made before researching 
 
 # 5. Dictionary Acquisition
 
-The first major data collection task is downloading existing dictionaries.
+The primary objective is to acquire a large multilingual lexical database that can be analyzed and processed programmatically.
 
 ## 5.1. Primary Source: Wiktionary / Wiktextract
 
-Resource:
+**Selected source: Wiktextract**
 
-- https://kaikki.org/dictionary/
+Resources:
+
 - https://github.com/tatuylonen/wiktextract
+- https://kaikki.org/dictionary/rawdata.html
 
-The English Wiktionary dataset is particularly useful because it contains entries from multiple source languages with English definitions.
+Wiktextract extracts structured linguistic information from Wiktionary and provides it in machine-readable formats.
 
-The project currently intends to download the approximately 2.9 GB compressed dataset.
+The project will use the English Wiktionary dataset as its initial data source.
 
-Format:
+Reasons for selection:
 
-- JSONL.
-- GZIP compression.
+- Contains entries from hundreds of languages.
+- Provides definitions in English.
+- Includes grammatical information.
+- Includes etymological information.
+- Includes pronunciation data.
+- Provides examples and additional linguistic metadata.
+- Supports automated processing.
 
-The raw archive should be preserved without modifications.
+Current downloaded dataset:
 
-## 5.2. Secondary Source: FreeDict
+- Approximate compressed size: 2.9 GB.
+- Format: JSONL.
+- Compression: GZIP (`.gz`).
 
-Resource:
+The original archive must be preserved without modifications.
 
-- https://freedict.org/
+The dataset will be processed locally using Python.
 
-Potential uses:
+## 5.2. Data Structure and Processing
 
-- Supplementary definitions.
-- Bilingual translations.
-- Alternative lexical sources.
-- Cross-reference validation.
+The original Wiktextract data must remain separate from the project's own dictionary.
 
-## 5.3. Cambridge Dictionary as a Reference
+Two distinct data layers should be maintained:
 
-Resource:
+**Layer 1 — Raw Linguistic Data**
 
-- https://dictionary.cambridge.org/
+Contains the original extracted information from Wiktionary.
 
-Cambridge should serve as a reference for dictionary organization and definition quality.
+No semantic restrictions from the new language should be applied to this layer.
 
-Its structure is particularly interesting for:
+Its purpose is to preserve the source material for research and comparison.
 
-- Definition clarity.
-- Examples.
-- Grammatical information.
-- Distinction between senses.
-- Usage information.
+**Layer 2 — Project Lexical Database**
 
-The project should not assume that Cambridge data can be freely downloaded or redistributed.
+Contains selected and processed concepts that may eventually become part of the new language.
+
+This layer must follow the project's semantic, grammatical, and morphological rules.
+
+The project's lexical database should not inherit unnecessary ambiguities from source languages.
+
+## 5.3. Copyright and Licensing
+
+Wiktionary licensing reference:
+
+https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+
+The referenced copyright page contains a warning that it is outdated and unofficial. Therefore, it must not be treated as the sole authoritative licensing document.
+
+Relevant official reference:
+
+https://foundation.wikimedia.org/wiki/Terms_of_Use
+
+Wiktionary text is generally made available under:
+
+- Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+- GNU Free Documentation License (GFDL).
+
+The project must distinguish between:
+
+- Individual words and linguistic facts.
+- Original definitions written by contributors.
+- Examples and quotations.
+- Etymological descriptions.
+- Other third-party materials.
+
+The fact that individual words and concepts are not generally protected by copyright does not mean that copied definitions and other creative expressions can be freely redistributed.
+
+Important requirements:
+
+- Preserve source attribution.
+- Record original source URLs whenever possible.
+- Record the applicable licenses.
+- Distinguish original project definitions from imported definitions.
+- Record whether imported content has been modified.
+- Review ShareAlike obligations before distributing adapted material.
+
+The Wiktextract software itself is MIT licensed, but this does not automatically change the licensing of the extracted Wiktionary content.
 
 ## 5.4. Data Collection Requirements
 
-For each downloaded source:
+For the original dataset:
 
-- Preserve original files.
-- Record the source language.
+- Preserve the original archive.
 - Record the download date.
-- Record the dataset version.
-- Record the license.
-- Record the original format.
-- Document transformations.
+- Record the dataset version or source dump date.
+- Record the original download URL.
+- Record the license information.
 - Preserve attribution information.
+- Record the file checksum when possible.
 
-No dictionary should be merged into the project's canonical vocabulary before semantic rules have been established.
+No source data should be permanently discarded during the initial processing stage.
+
+The canonical dictionary must only be constructed after the project's semantic and grammatical rules have been established.
 
 ---
 
 # 6. Dictionary Data Structure
 
-The project will eventually create its own unified dictionary.
+The project will eventually create its own unified lexical database.
 
-The dictionary should be structured in JSON or JSONL so that it can be processed by software and artificial intelligence systems.
+The database should use JSON or JSONL to allow processing by software and artificial intelligence systems.
 
 ## 6.1. Initial Schema
 
 The following structure is provisional and subject to revision.
 
+The proposed structure intentionally avoids unnecessary arrays and identifiers.
+
+A lexical entry should contain:
+
+- One lexical word.
+- One grammatical category.
+- One canonical definition.
+- One or more source languages, if applicable.
+
+Example:
+
 ```json
 {
-  "source_language": [
+  "source_languages": [
     "English"
   ],
   "word": "light",
+  "part_of_speech": "noun",
   "pronunciation": {
     "ipa": "/laɪt/"
   },
-  "entries": [
-    {
-      "id": 1,
-      "part_of_speech": "noun",
-      "definitions": [
-        {
-          "id": 1,
-          "meaning": "Visible electromagnetic radiation",
-          "meaning_in_target_language": null,
-          "domain": "physics",
-          "examples": [
-            "Sunlight illuminates the room."
-          ]
-        }
-      ]
-    }
-  ]
+  "definition": {
+    "meaning": "Visible electromagnetic radiation",
+    "meaning_in_target_language": null,
+    "domain": "physics",
+    "examples": [
+      "Sunlight illuminates the room."
+    ]
+  }
 }
 ```
 
-## 6.2. Important Semantic Restrictions
+## 6.2. Semantic Restrictions
 
-The following principles are proposed:
+The following principles are proposed for the new language:
 
-1. A lexical word must have exactly one grammatical category.
-2. A lexical word must represent one canonical concept.
-3. Unrelated meanings must never share the same lexical word.
-4. Prefixes and suffixes may create new concepts through explicitly defined operations.
-5. Every concept must have a unique identifier.
-6. Source-language words must remain distinguishable from the concepts they represent.
+1. A lexical word must represent exactly one concept.
+2. A lexical word must belong to exactly one grammatical category.
+3. A lexical word must have exactly one canonical definition.
+4. Different concepts must have different lexical words.
+5. Prefixes and suffixes may create new concepts through explicitly defined semantic operations.
+6. Every concept must have a unique representation in the canonical vocabulary.
 
-## 6.3. Definitions: Open Research Question
+A word must not simultaneously function as a noun, verb, adjective, or another grammatical category.
 
-It is not yet decided whether a single concept should have multiple definitions or descriptive formulations.
+If a concept requires a different grammatical function, a separate lexical representation or a formally defined morphological transformation must be used.
 
-The distinction between a concept and its definition must be investigated.
+## 6.3. Definition Policy — Open Research Question
 
-Questions:
+The definition system requires further investigation.
+
+The initial preference is:
+
+**One lexical word = one concept = one canonical definition.**
+
+However, the meaning of a concept and its textual definition are not necessarily the same thing.
+
+A concept may require additional descriptive information without introducing additional meanings.
+
+Questions to investigate:
 
 - Can one concept have multiple valid descriptions?
-- When do two definitions represent the same concept?
-- Should synonyms be permitted?
-- Should a concept have one canonical definition?
-- Can a definition itself contain ambiguous expressions?
 - How should borderline cases be represented?
+- How should abstract concepts be defined?
+- How can definitions avoid circular references?
+- Should definitions use only previously established concepts?
+- How should concepts with continuous properties be represented?
+- How should relationships between similar concepts be documented?
 
-The initial preference is to maintain one canonical concept per lexical entry.
+The objective is to distinguish between multiple descriptions of the same concept and genuinely different concepts.
 
-The final definition system must be decided before dictionary construction.
+This policy must be finalized before large-scale dictionary construction.
 
 ---
 
-# 7. Writing System and Phonetics
+# 7. Alphabet, Writing System, and Phonetics
 
 ## 7.1. Writing System
 
 **Initial decision: Western Latin alphabet.**
 
-The project will use a modified version of the existing Latin alphabet.
+The language will use a modified version of the existing Latin alphabet.
 
 A completely new writing system is not currently planned.
 
-## 7.2. Phoneme Selection
+The final character inventory has not yet been defined.
 
-The final phoneme inventory has not yet been defined.
+## 7.2. Alphabet Definition
 
-The creator will independently research and select the sounds that will be permitted.
+The first step is to determine which characters will exist in the language.
 
-Reference:
+This decision must be made before selecting the final phonetic inventory.
 
-International Phonetic Association (IPA).
+The project must investigate:
 
-https://www.internationalphoneticassociation.org/IPAcharts/IPA_chart_orig/IPA_charts.html
+- Which letters should be retained.
+- Which letters should be removed.
+- Which new characters, if any, are necessary.
+- Whether uppercase and lowercase forms are needed.
+- Whether diacritics should be permitted.
+- Whether every character should have exactly one sound.
+- Whether different characters can represent the same sound.
 
-The IPA chart should be consulted before defining the final phoneme inventory.
+The alphabet should be as simple and consistent as possible.
 
-## 7.3. Redundant Character Elimination
+## 7.3. Phonetic Combinations
 
-Redundant letters and spelling combinations should be removed.
+After defining the alphabet, determine which combinations of characters and sounds are permitted.
+
+Investigate:
+
+- Consonant combinations.
+- Vowel combinations.
+- Diphthongs.
+- Syllable construction.
+- Permitted consonant clusters.
+- Word beginnings and endings.
+- Sound transitions.
+- Pronunciation consistency.
+
+The objective is to establish a complete set of valid character combinations and their corresponding sounds.
+
+No arbitrary pronunciation rules should exist.
+
+## 7.4. Redundant Character Elimination
+
+Redundant letters and spelling combinations should be eliminated.
 
 Examples to investigate:
 
-- PH and F.
-- C and K.
-- QU and other equivalent sound combinations.
-- X and equivalent consonant sequences.
-- TH and its two distinct English phonemes.
+| Existing spelling | Issue |
+|---|---|
+| PH and F | Can represent the same sound |
+| C and K | Can represent the same sound |
+| QU | May be replaceable by a simpler combination |
+| X | Can represent multiple consonant sounds |
+| TH | Represents two distinct English phonemes |
 
-The goal is not to preserve English spelling conventions.
+These are examples for analysis, not final decisions.
 
-The new orthography must follow its own phonological rules.
+The new alphabet must not inherit English spelling conventions automatically.
 
-## 7.4. Future Phonetic Specification
+## 7.5. IPA as a Reference Tool
+
+The International Phonetic Alphabet (IPA) will be used as a reference when documenting and studying sounds.
+
+Reference:
+
+https://www.internationalphoneticassociation.org/IPAcharts/IPA_chart_orig/IPA_charts.html
+
+However, the IPA will not determine the alphabet or the phonetic inventory.
+
+The project's own alphabet and permitted sound combinations must be defined first.
+
+Afterward, IPA notation can be used to document the pronunciation of each character and valid combination.
+
+## 7.6. Future Phonetic Specification
 
 A separate specification should eventually define:
 
+- Character-to-sound correspondence.
 - Permitted consonants.
 - Permitted vowels.
 - Permitted diphthongs.
+- Valid sound combinations.
 - Syllable structure.
 - Stress rules.
-- Permitted consonant clusters.
 - Word-boundary rules.
-- Pronunciation exceptions, if any.
+- Pronunciation rules.
+- Any permitted exceptions.
 
+The final objective is to make pronunciation completely predictable from written form.
 ---
 
 # 8. Mathematical and Symbolic System
