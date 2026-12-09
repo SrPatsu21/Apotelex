@@ -41,7 +41,7 @@ These principles describe the intended standard. Explicit orthographic rules may
 The current vowel inventory contains six phonemes.
 
 | Letter | IPA | Description |
-|---|---|---|
+| --- | --- | --- |
 | A a | /a/ | Open central vowel |
 | E e | /e/ | Close-mid front unrounded vowel |
 | É é | /ɛ/ | Open-mid front unrounded vowel |
@@ -54,7 +54,7 @@ The current vowel inventory contains six phonemes.
 The current consonant inventory contains sixteen phonemes.
 
 | Letter | IPA | Description |
-|---|---|---|
+| --- | --- | --- |
 | B b | /b/ | Voiced bilabial plosive |
 | C c | /k/ | Voiceless velar plosive |
 | D d | /d/ | Voiced alveolar plosive |
@@ -125,7 +125,7 @@ Greek characters do not automatically belong to the standard phonetic inventory.
 ### 6.3. Character Function Examples
 
 | Character | System | Function |
-|---|---|---|
+| --- | --- | --- |
 | X | Apotelex Alphabet | /ʃ/ |
 | χ | Greek notation | Greek letter Chi |
 | × | Mathematical notation | Multiplication |
@@ -138,8 +138,8 @@ The International Phonetic Alphabet (IPA) is the technical reference used to doc
 
 The following resources are adopted as references:
 
-1. International Phonetic Association — IPA Charts:  
-   https://www.internationalphoneticassociation.org/IPAcharts/IPA_chart_orig/IPA_charts.html
+1. International Phonetic Association — IPA Charts:
+   <https://www.internationalphoneticassociation.org/IPAcharts/IPA_chart_orig/IPA_charts.html>
 
 IPA is used to describe and document phonemes. It does not determine the written characters of Apotelex.
 
