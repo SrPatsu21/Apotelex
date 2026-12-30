@@ -2,7 +2,7 @@
 
 **Document:** `linguistic_structure/alphabet.md`
 **Project:** Apotelex
-**Version:** 0.3
+**Version:** 0.4
 **Status:** Draft — Phonetic Inventory
 
 ---
@@ -92,6 +92,8 @@ a b c d e é f g i j l m n o p r s t u v x z
 ```
 
 The inventory is ordered alphabetically for documentation purposes.
+
+H, K, Q, W, and Y are not letters of this alphabet. They do not occur in Apotelex vocabulary. ASCII may still use them in numbers, operators, punctuation, and technical notation. That use does not add them to the phonetic alphabet.
 
 ## 6. Extended Character Systems
 

@@ -128,13 +128,10 @@ Apotelex should avoid unnecessary consonant sequences and pronunciation exceptio
 
 Some combinations may be considered for future rules, including:
 
-- SC
-- XC
-- N followed by another consonant.
-- NG.
+- N followed by another consonant, other than the permitted `ng`.
 - Other combinations identified during syllable development.
 
-These are candidates for analysis, not approved syllable structures.
+`ng` and `sc` are permitted sequences. Their pronunciations are fixed in `syllables.md` §5. `xc` is rejected.
 
 The existence of a consonant sequence in another language does not automatically justify its adoption in Apotelex.
 
@@ -142,13 +139,12 @@ The existence of a consonant sequence in another language does not automatically
 
 Some sequences may be permitted when they represent predictable sounds and do not create unnecessary ambiguity.
 
-The following examples are reserved for analysis:
+Permitted sequences, each letter with its own phoneme:
 
-- `sc`
-- `xc`
-- `ng`
+- `ng` is /n/ + /g/.
+- `sc` is /s/ + /k/.
 
-The exact phonetic interpretation of these sequences must be defined before adoption.
+`xc` is not permitted.
 
 ## 8. Grammatical Architecture
 
@@ -185,19 +181,90 @@ Each affix should have:
 
 An affix should not have unrelated meanings without an explicit rule.
 
-### 8.2. Verb Inflection
+### 8.2. Verb time and aspect
 
-Verb conjugation and temporal distinctions will be specified in a dedicated grammatical section in the future.
-
-Potential temporal categories include:
+A finite verb carries exactly one written time:
 
 - Present.
 - Past.
 - Future.
 
-Possible suffixes and their interactions with consonant endings must be evaluated.
+There is no finite form without a time. The root stays free of time. The time marker does not change the root's concept.
 
-No specific conjugation system is approved yet.
+Three aspect markers are required. Each is separate from the time marker.
+
+| Marker | Claim at the time's reference point |
+| --- | --- |
+| Completed | The event has reached its end |
+| Ongoing | The event is in progress |
+| Repeated | The event happens on more than one occasion |
+
+If no aspect marker is present, the sentence claims the time only. It does not claim completion, continuation, or repetition.
+
+English perfect and perfect progressive are not further markers. They are combinations of a time, the completed or ongoing marker, and, when needed, a written interval. The same written form cannot also mean a hypothesis. Past + completed is a real completion before a past reference.
+
+The shape of the six markers is not chosen. Their fit with syllable endings remains open in `syllables.md`.
+
+Conditional, hypothetical, and modal operators are not aspect markers. Their spellings remain open.
+
+### 8.3. Clause order, hypothesis, quantity, and negation
+
+The subject comes first. The rest of the clause follows it.
+
+A clause operator may stand outside that order. The approved exceptions are conditional operators (`if … then`, `if not … then`) and the particles for hypothesis, question, and command. The particle comes before the clause. Inside the clause, the subject still comes first.
+
+These orders are not legal:
+
+- A quantifier placed after its noun, as in `customer no`.
+- Verb-fronting used to make a question or a command.
+
+**Hypothetical.** A particle before the clause asks the reader to consider that clause and does not assert that the clause is actual. The particle is not a function wrapped around the clause in parentheses. Time and aspect inside the clause describe the imagined situation. The spelling of the particle is not chosen. The label `[particle]` below is not a spelling. The rest of each line is an English gloss, not an Apotelex sentence.
+
+```text
+[particle] the customer had entered.
+[particle] if the card was valid then the customer entered.
+```
+
+The first sentence considers a past completed entering. It does not claim that the entering happened. The second is the hypothetical conditional: the `if … then` stays, and the particle marks the whole conditional as not actual. Past + completed remains a factual completion before a past reference when the particle is absent.
+
+**Quantity and definiteness.** A counted noun writes its number. `one` is only the number 1, in the same series as `two` and `three`. It states how many. It does not identify which entity. These English words name the functions. The Apotelex spellings are not chosen.
+
+English `a` and `an` have no Apotelex word. In Portuguese that article is also `um`, separate from the number. Here the number `one` already states a count of one, so a second indefinite article would repeat it. A singular indefinite noun is written with `one`.
+
+| Word | What it fixes |
+| --- | --- |
+| `one`, `two`, `three`, … | The count. `one customer entered` is a count of one. `two customers entered` is a count of two |
+| `some` | At least one. Under a universal subject, the referent may differ for each subject. The count is not fixed at one |
+| `the` | The one entity already unique in the context. Not a number |
+| `every` | Each member of the set. The subject quantifier has wide scope |
+
+`Every customer inserts some card` means: for every customer, at least one card, and the cards may differ. `Every customer inserts one card` means: for every customer, the count of cards is one. `Every customer inserts the card` means: every customer inserts the card that the context has already made unique.
+
+**Negation.** Three scopes have three writings.
+
+| Scope | Shape | Example reading |
+| --- | --- | --- |
+| Verb | The subject stays in place. A negation marker applies to the verb | The customer did not enter |
+| Subject quantifier | The whole subject is `no` + noun, and that subject stays first | No customer entered |
+| Sentence | An operator applies to the whole clause | The clause is a false sentence |
+
+`No` fused after the noun is the rejected inversion, not a fourth negation.
+
+**Alphabet limit.** A vocabulary word uses only the 22 letters in `alphabet.md`. H, K, Q, W, and Y do not occur in those words. English words in this section name functions. They are not spellings.
+
+A logical operator may also be written with an ASCII symbol, such as `&&`, `||`, `!`, or `~`. The symbol is technical notation, not a phonetic word. The verbal form, when one is chosen, uses only the 22 letters.
+
+**Questions and commands.** A question or a command is marked twice: a particle before the clause, and final punctuation. The subject stays first after the particle. The verb does not move. Intonation is not the mark.
+
+| Sentence | Shape |
+| --- | --- |
+| Statement | Subject first, and a final period |
+| Question | Question particle, then the clause, then `?` |
+| Command | Command particle, then the clause, then the command punctuation |
+
+The particles and the command punctuation character are not chosen yet. Necessity (`must`) is a modal operator. It is not the command particle.
+
+Observation, not a rule: a later grammar may also allow the question particle as a prefix on the verb, or next to the questioned term, so that its position selects which part is asked. That pattern is not adopted. The current rule is the particle before the whole clause, together with final punctuation.
 
 ## 9. Semantic Precision and Ontology
 
@@ -242,10 +309,11 @@ The following topics remain open:
 
 - Nasal normalization rules.
 - Exact treatment of consonant sequences.
-- Verb conjugation.
-- Tense and aspect marking.
-- Subject and object marking.
-- Word order.
+- The written shape of the three time markers and the three aspect markers.
+- Verb conjugation beyond time and aspect.
+- The spelling of the hypothetical operator, the conditional, sentence negation, and the question and command particles.
+- The command punctuation character.
+- Subject and object marking beyond subject-first order.
 - Prefix and suffix ordering.
 - General sentence structure.
 - Logical and semantic composition.

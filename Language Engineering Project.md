@@ -270,6 +270,8 @@ Before defining the grammar, research existing projects that attempted to constr
 
 These references should be studied before creating our own rules.
 
+Phase 2 of that research is complete in `research/phase2_ambiguity_references.md`. The requirements in that document bind later grammar work. Present, past, and future stay the three verb times already named in `linguistic_structure/syllables.md`.
+
 ## 3.1. Attempto Controlled English (ACE)
 
 **Priority: Very High**
@@ -856,7 +858,7 @@ The project should follow a strict development sequence.
 | Phase | Description | Status |
 |---|---|---|
 | 1 | Define project philosophy | In progress |
-| 2 | Research ambiguity-free languages and formal grammars | Pending |
+| 2 | Research ambiguity-free languages and formal grammars | Complete. See `research/phase2_ambiguity_references.md` |
 | 3 | Research dyslexia and reading accessibility | Pending |
 | 4 | Define semantic rules | Pending |
 | 5 | Define grammatical rules | Pending |

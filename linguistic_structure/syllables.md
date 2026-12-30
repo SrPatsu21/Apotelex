@@ -73,12 +73,11 @@ The following consonants are candidates for syllable-final position:
 | Candidate | IPA or interpretation | Status |
 | --- | --- | --- |
 | N | /n/ | Under consideration |
-| NG | Not yet defined | Under consideration |
 | S | /s/ | Under consideration |
 | R | /ɾ/ | Under consideration |
 | L | /l/ | Under consideration |
 
-These candidates are not yet approved.
+These single consonants are not yet approved as codas. `ng` is not a single coda consonant. It is the two-consonant sequence defined in §5.
 
 The project must determine whether each consonant can occur:
 
@@ -87,25 +86,21 @@ The project must determine whether each consonant can occur:
 - Before another consonant.
 - At morphological boundaries.
 
-The sequence NG requires special attention because it may represent a consonant sequence or a different phonetic interpretation. Its exact function must be defined before adoption.
+## 5. Permitted Consonant Sequences
 
-## 5. Potential Consonant Sequences
+Two sequences are permitted. Each letter keeps the phoneme in `alphabet.md`. Neither sequence is a new letter or a new phoneme.
 
-The following sequences have been identified for analysis:
+| Sequence | Pronunciation | Status |
+| --- | --- | --- |
+| `ng` | /n/ + /g/ | Permitted |
+| `sc` | /s/ + /k/ | Permitted |
+| `xc` | — | Rejected. Not a permitted sequence |
 
-### 5.1. SC
+`c` is /k/, so `sc` is /sk/. `x` is /ʃ/ and does not combine with `c`.
 
-The sequence `sc` may be considered for use in Apotelex.
+The syllable positions where `ng` and `sc` may occur are still open. The sequences themselves are legal.
 
-Its pronunciation and permitted positions must be determined.
-
-### 5.2. XC
-
-The sequence `xc` may also be considered.
-
-Its pronunciation and permitted positions must be determined.
-
-### 5.3. N Followed by a Consonant
+### 5.1. N Followed by a Consonant
 
 The possibility of allowing N before other consonants will be investigated.
 
@@ -119,7 +114,9 @@ The resulting sequences must be evaluated for:
 - Reading accessibility.
 - Possible ambiguity.
 
-### 5.4. Other Sequences
+`ng` is the one approved case of N followed by a consonant. Other N-plus-consonant sequences remain under investigation.
+
+### 5.2. Other Sequences
 
 Additional consonant sequences may be considered when supported by a clear phonetic or grammatical purpose.
 
@@ -159,17 +156,11 @@ These rules will be coordinated with `general_rules.md`.
 
 ## 8. Verb Endings
 
-Verb conjugation may introduce additional word-final or syllable-final consonants.
+Verb time and the three aspect markers are defined in `general_rules.md` §8.2.
 
-Potential distinctions include:
+A finite verb has one written time: present, past, or future. Completed, ongoing, and repeated are separate aspect markers. They are not three extra tenses, and they are not fused into the time ending.
 
-- Present.
-- Past.
-- Future.
-
-The actual grammatical markers have not yet been defined.
-
-Their phonetic and syllabic compatibility must be evaluated when the verb morphology is designed.
+Those markers may add a syllable-final consonant. No spelling is approved. The coda inventory must leave room for the time marker and the aspect marker as separate material.
 
 ## 9. Nasal Normalization
 
@@ -208,8 +199,7 @@ The following questions remain unresolved:
 
 - Which consonants may appear in the onset?
 - Which consonants may appear in the coda?
-- Are consonant clusters permitted?
-- Which consonant clusters are permitted?
+- Which consonant clusters are permitted besides `ng` and `sc`? `xc` is rejected.
 - Can a syllable contain more than one consonant in the onset?
 - Can a syllable contain more than one consonant in the coda?
 - Can two vowels occur consecutively?
@@ -234,4 +224,4 @@ The syllable specification will be considered complete when:
 
 ---
 
-**Current status:** Initial framework. No complete syllable structure or consonant-cluster inventory has been approved.
+**Current status:** Initial framework. `ng` (/n/ + /g/) and `sc` (/s/ + /k/) are permitted sequences. `xc` is rejected. The rest of the syllable structure is not approved.
