@@ -101,12 +101,7 @@ A possible orthographic normalization of nasal consonants in syllable-final posi
 
 The idea is to use N as the standard written representation for final nasal sounds, including sounds that may be realized as /m/.
 
-Examples under consideration:
-
-| Original form | Possible normalized form |
-| --- | --- |
-| em | en |
-| exemplo | exenplo |
+The pattern under consideration, not an Apotelex spelling, is a syllable-final `m` written as `n`. No Apotelex word is proposed by that pattern.
 
 **Status: Not decided.**
 

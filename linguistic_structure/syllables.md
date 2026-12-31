@@ -2,8 +2,8 @@
 
 **Document:** `linguistic_structure/syllables.md`
 **Project:** Apotelex
-**Version:** 0.1
-**Status:** Draft — Initial Structure
+**Version:** 0.2
+**Status:** Draft — Decisions applied, inventory still open
 
 ---
 
@@ -25,163 +25,170 @@ The alphabet and phonetic inventory are defined in `alphabet.md`.
 
 General linguistic principles are defined in `general_rules.md`.
 
-## 2. Basic Syllable Structure
+This version records every syllable consequence of decisions already made. It does not approve an onset inventory, a coda inventory, or any consonant sequence other than `ng` and `sc`.
 
-A syllable may be analyzed through three components:
+## 2. Letters inside a syllable
 
-| Component | Description |
+A syllable string uses only the 22 letters in `alphabet.md`.
+
+| Class | Letters |
 | --- | --- |
-| Onset | Consonant or consonant sequence before the vowel |
-| Nucleus | Central component of the syllable, normally a vowel |
-| Coda | Consonant or consonant sequence after the vowel |
+| Vowels | `a e é i o u` |
+| Consonants | `b c d f g j l m n p r s t v x z` |
 
-The following abstract structure will be used during development:
+Uppercase and lowercase are the same phoneme. Syllable rules ignore case.
+
+`H`, `K`, `Q`, `W`, and `Y` do not occur in a syllable. Digits, ASCII operator symbols, and punctuation are not syllable letters. They may occur around a word. They are not pronounced as part of it.
+
+Each letter keeps the phoneme in `alphabet.md`. A letter is not silent. A letter does not change that phoneme because of the letter next to it, unless a rule in this document says so. No such position rule is approved, except the two sequences in §5, and those sequences are sums of the two phonemes.
+
+`é` is the vowel /ɛ/. It is not a stress mark and it is not a variant of `e`.
+
+## 3. What is not a syllable feature
+
+These facts are already fixed outside this document. Syllable parsing uses them.
+
+- Vowel length does not distinguish words. No long-vowel mark is part of a syllable.
+- Stress does not distinguish words, does not select a phoneme, and is not required to identify a word. A syllable boundary must not be decided by stress.
+- Intonation is not a syllable mark and does not create a lexical distinction.
+- A written word is a span with no internal space. Syllable division happens inside that span. It does not cross a space.
+
+## 4. Working model
+
+A syllable may be analyzed as:
+
+| Component | Description | Status |
+| --- | --- | --- |
+| Onset | Consonant material before the nucleus | Optional or required: not decided |
+| Nucleus | The vowel center | A simple nucleus is one of the six vowels |
+| Coda | Consonant material after the nucleus | Optional or required: not decided |
 
 ```text
 (Onset) + Nucleus + (Coda)
 ```
 
-Parentheses indicate optional components.
+The parentheses are the working notation. They are not an approval of onset-less or coda-less syllables.
 
-The nucleus is expected to contain a vowel.
+A simple nucleus is exactly one of `a`, `e`, `é`, `i`, `o`, `u`. Each of those six can be a simple nucleus.
 
-Whether Apotelex will permit syllables without an onset or without a coda remains to be formally specified.
+The working model does not put a vowel in the onset or in the coda. It does not put a consonant in a simple nucleus.
 
-## 3. Vowel Inventory
+These are not decided:
 
-The current vowel inventory is:
+- A nucleus of two vowels.
+- A diphthong.
+- A syllabic consonant.
+- A repeated letter, such as `aa` or `nn`.
+- Whether the onset or the coda may be absent.
 
-| Letter | IPA |
-| --- | --- |
-| A | /a/ |
-| E | /e/ |
-| É | /ɛ/ |
-| I | /i/ |
-| O | /o/ |
-| U | /u/ |
+## 5. Permitted consonant sequences
 
-The phonetic values are defined in `alphabet.md`.
-
-The project currently favors short vowel duration.
-
-Vowel length will not distinguish words.
-
-## 4. Potential Syllable-Final Consonants
-
-The following consonants are candidates for syllable-final position:
-
-| Candidate | IPA or interpretation | Status |
-| --- | --- | --- |
-| N | /n/ | Under consideration |
-| S | /s/ | Under consideration |
-| R | /ɾ/ | Under consideration |
-| L | /l/ | Under consideration |
-
-These single consonants are not yet approved as codas. `ng` is not a single coda consonant. It is the two-consonant sequence defined in §5.
-
-The project must determine whether each consonant can occur:
-
-- At the end of a syllable.
-- At the end of a word.
-- Before another consonant.
-- At morphological boundaries.
-
-## 5. Permitted Consonant Sequences
-
-Two sequences are permitted. Each letter keeps the phoneme in `alphabet.md`. Neither sequence is a new letter or a new phoneme.
+Two sequences are permitted. Each letter keeps its own phoneme. Neither sequence is a new letter, a digraph, or a new phoneme. The alphabet rule against digraphs forbids one new sound written with two letters. It does not forbid these two sequences.
 
 | Sequence | Pronunciation | Status |
 | --- | --- | --- |
 | `ng` | /n/ + /g/ | Permitted |
 | `sc` | /s/ + /k/ | Permitted |
-| `xc` | — | Rejected. Not a permitted sequence |
+| `xc` | — | Rejected in every position |
 
-`c` is /k/, so `sc` is /sk/. `x` is /ʃ/ and does not combine with `c`.
+`c` is /k/ in every position, including before `e`, `é`, and `i`. `sc` is therefore /sk/ before every vowel. It is not /s/ and it is not /ʃ/.
 
-The syllable positions where `ng` and `sc` may occur are still open. The sequences themselves are legal.
+`n` stays /n/ in `ng`. The sequence is not the single phoneme /ŋ/. No nasal assimilation rule is approved.
 
-### 5.1. N Followed by a Consonant
+`x` is /ʃ/ in every position. It does not combine with `c`. It is not /ks/ and it is not /s/.
 
-The possibility of allowing N before other consonants will be investigated.
+Where `ng` and `sc` may sit in the syllable is still open. The sequences themselves are legal. No other sequence is approved. No other sequence is rejected, except `xc`.
 
-The initial question is whether N may precede any consonant or only a restricted set.
+### 5.1. N followed by a consonant
 
-The resulting sequences must be evaluated for:
+`ng` is the one approved case of `n` followed by a consonant.
 
-- Pronunciation difficulty.
-- Phonetic consistency.
-- Word recognition.
-- Reading accessibility.
-- Possible ambiguity.
+Whether `n` may precede any other consonant is not decided. A later sequence still has to be adopted explicitly. It is not adopted because another language has it.
 
-`ng` is the one approved case of N followed by a consonant. Other N-plus-consonant sequences remain under investigation.
+### 5.2. Other sequences
 
-### 5.2. Other Sequences
+Further sequences need their own decision. A sequence of three consonants, including one that contains `ng` or `sc`, is not approved by the approval of those two pairs.
 
-Additional consonant sequences may be considered when supported by a clear phonetic or grammatical purpose.
+## 6. Onset and coda
 
-The language should avoid unnecessary clusters.
+No onset consonant is approved. No onset consonant is rejected. The pool, when a later decision is made, is the 16 consonants in §2.
 
-No sequence should be adopted solely because it exists in another language.
+No coda consonant is approved. No coda consonant is rejected.
 
-## 6. Syllable Boundaries
+Four coda consonants were proposed and remain only proposals:
 
-The project must establish a deterministic method for identifying syllable boundaries.
+| Candidate | IPA | Status |
+| --- | --- | --- |
+| `n` | /n/ | Proposed, not approved |
+| `s` | /s/ | Proposed, not approved |
+| `r` | /ɾ/ | Proposed, not approved |
+| `l` | /l/ | Proposed, not approved |
 
-This includes:
+`m`, `b`, `c`, `d`, `f`, `g`, `j`, `p`, `t`, `v`, `x`, and `z` were not proposed as codas. They are not rejected.
 
-- Division between consecutive vowels.
-- Division between vowels and consonant sequences.
-- Treatment of consonants between vowels.
-- Treatment of permitted consonant clusters.
-- Interaction with prefixes and suffixes.
-- Interaction with word boundaries.
+For every consonant, these positions are still open:
 
-The rules must eventually allow a parser to identify syllables consistently.
+- End of a syllable.
+- End of a word.
+- Before another consonant, except the approved `ng` and the rejected `xc`.
+- A morphological boundary.
 
-## 7. Morphological Boundaries
+`ng` is a sequence of two consonants. It is not a fifth single coda consonant.
 
-Syllable construction must be compatible with morphological composition.
+## 7. Syllable boundaries
 
-Prefixes and suffixes may introduce new consonant sequences when attached to a root.
+A deterministic boundary rule is not approved.
 
-The project must determine whether:
+These parts are already fixed:
 
-- Syllable boundaries can cross morpheme boundaries.
-- Affixes have restrictions on their initial and final sounds.
-- Verb endings require special syllable structures.
-- Morphological boundaries affect consonant normalization.
+- The domain is one written word, as defined in §3.
+- Stress and vowel length are not boundary evidence.
+- `xc` cannot be kept together, because the sequence is illegal.
+- `ng` and `sc` are legal pairs, so a later boundary rule may keep each pair inside one syllable or place the boundary inside the pair. That choice is not made.
+- Two vowels in a row have no boundary rule yet.
+- A single consonant between two vowels has no boundary rule yet.
 
-These rules will be coordinated with `general_rules.md`.
+## 8. Morphemes and verb markers
 
-## 8. Verb Endings
+An affix spelling is not chosen. When one is chosen, it uses the 22 letters and obeys §5.
 
-Verb time and the three aspect markers are defined in `general_rules.md` §8.2.
+These boundary questions are open:
 
-A finite verb has one written time: present, past, or future. Completed, ongoing, and repeated are separate aspect markers. They are not three extra tenses, and they are not fused into the time ending.
+- Whether a syllable boundary may fall inside a morpheme boundary, or only at one.
+- Whether an affix has extra limits on its first or last sound.
+- Whether a morphological boundary changes nasal spelling.
 
-Those markers may add a syllable-final consonant. No spelling is approved. The coda inventory must leave room for the time marker and the aspect marker as separate material.
+Verb time and aspect are defined in `general_rules.md` §8.2.
 
-## 9. Nasal Normalization
+- A finite verb has one written time: present, past, or future.
+- Completed, ongoing, and repeated are separate aspect markers.
+- The six markers have no spelling.
+- They are not fused into one ending.
+- A future spelling may need a syllable-final consonant. That possibility does not approve any coda consonant.
 
-The possible normalization of final nasal consonants is still unresolved.
+## 9. Nasal normalization
 
-The project has considered using N as the standard spelling for syllable-final nasal sounds, including cases where the pronunciation may resemble /m/.
+Final-nasal spelling is not decided. `m` and `n` both remain letters.
 
-Examples under consideration:
+The open proposal is to write a syllable-final nasal with `n` even when the sound is close to /m/. That proposal does not approve a coda `n`, a coda `m`, or a conversion rule.
 
-| Original form | Possible normalized form |
-| --- | --- |
-| em | en |
-| exemplo | exenplo |
+Until a rule is approved, syllable-final `m` is not rewritten as `n`.
 
-This rule must be evaluated together with the final definition of syllable codas.
+## 10. What can already be checked
 
-No final normalization rule is established in this document.
+A checker can already do only this:
 
-## 10. Syllable Design Criteria
+- Reject a vocabulary string that contains a letter outside the 22.
+- Reject `xc` anywhere.
+- Accept `ng` as /n/ + /g/ and `sc` as /s/ + /k/ when some larger rule has allowed that place.
+- Pronounce every other letter with the single phoneme in `alphabet.md`.
+- Ignore stress and vowel length.
 
-Every proposed syllable structure should be evaluated according to:
+A checker cannot yet accept or reject a full syllable, an onset, a coda, or a word.
+
+## 11. Design criteria
+
+Every later syllable decision should be judged by:
 
 - Phonetic clarity.
 - Ease of articulation.
@@ -191,25 +198,27 @@ Every proposed syllable structure should be evaluated according to:
 - Compatibility with morphological rules.
 - Compatibility with computational parsing.
 
-The language should favor structures that are predictable and easy to distinguish.
+The language favors structures that are predictable and easy to distinguish. Unnecessary clusters are avoided. A cluster is not adopted only because another language has it.
 
-## 11. Open Decisions
+## 12. Open decisions
 
-The following questions remain unresolved:
-
+- May a syllable omit the onset?
+- May a syllable omit the coda?
 - Which consonants may appear in the onset?
-- Which consonants may appear in the coda?
-- Which consonant clusters are permitted besides `ng` and `sc`? `xc` is rejected.
-- Can a syllable contain more than one consonant in the onset?
-- Can a syllable contain more than one consonant in the coda?
-- Can two vowels occur consecutively?
+- Which consonants may appear in the coda? The proposals `n`, `s`, `r`, and `l` are not approved.
+- Which consonant sequences are permitted besides `ng` and `sc`?
+- May the onset contain more than one consonant?
+- May the coda contain more than one consonant?
+- May `ng` or `sc` occupy the onset, the coda, or the boundary between syllables?
+- May two vowels occur in a row?
 - Are diphthongs permitted?
+- Are repeated letters permitted?
 - How are syllable boundaries determined?
 - How do prefixes and suffixes affect syllable boundaries?
-- How should nasal normalization work?
-- Which syllable structures are permitted for verb endings?
+- How does nasal normalization work, if it is adopted?
+- Which syllable shapes, if any, do the six verb markers use?
 
-## 12. Completion Criteria
+## 13. Completion criteria
 
 The syllable specification will be considered complete when:
 
@@ -224,4 +233,4 @@ The syllable specification will be considered complete when:
 
 ---
 
-**Current status:** Initial framework. `ng` (/n/ + /g/) and `sc` (/s/ + /k/) are permitted sequences. `xc` is rejected. The rest of the syllable structure is not approved.
+**Current status:** `ng` (/n/ + /g/) and `sc` (/s/ + /k/) are permitted sequences. `xc` is rejected. Simple nuclei are the six vowels. Onset, coda, other sequences, boundaries, and nasal spelling are not approved.
