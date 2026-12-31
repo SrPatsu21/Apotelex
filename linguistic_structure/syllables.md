@@ -2,8 +2,8 @@
 
 **Document:** `linguistic_structure/syllables.md`
 **Project:** Apotelex
-**Version:** 0.2
-**Status:** Draft — Decisions applied, inventory still open
+**Version:** 0.3
+**Status:** Draft — Simple codas `n`, `s`, `r`, `l` approved
 
 ---
 
@@ -25,7 +25,7 @@ The alphabet and phonetic inventory are defined in `alphabet.md`.
 
 General linguistic principles are defined in `general_rules.md`.
 
-This version records every syllable consequence of decisions already made. It does not approve an onset inventory, a coda inventory, or any consonant sequence other than `ng` and `sc`.
+This version records every syllable consequence of decisions already made. It approves the single codas `n`, `s`, `r`, and `l`. It does not approve an onset inventory or any consonant sequence other than `ng` and `sc`.
 
 ## 2. Letters inside a syllable
 
@@ -111,29 +111,26 @@ Further sequences need their own decision. A sequence of three consonants, inclu
 
 ## 6. Onset and coda
 
-No onset consonant is approved. No onset consonant is rejected. The pool, when a later decision is made, is the 16 consonants in §2.
+No onset consonant is approved. No onset consonant is rejected. The pool, when a later decision is made, is the 16 consonants in §2. A simple onset is one consonant. That statement does not approve any onset consonant.
 
-No coda consonant is approved. No coda consonant is rejected.
+Four single codas are approved. Each keeps the phoneme in `alphabet.md`. One of them may stand after the nucleus, at the end of a syllable or at the end of a word.
 
-Four coda consonants were proposed and remain only proposals:
-
-| Candidate | IPA | Status |
+| Coda | IPA | Status |
 | --- | --- | --- |
-| `n` | /n/ | Proposed, not approved |
-| `s` | /s/ | Proposed, not approved |
-| `r` | /ɾ/ | Proposed, not approved |
-| `l` | /l/ | Proposed, not approved |
+| `n` | /n/ | Approved |
+| `s` | /s/ | Approved |
+| `r` | /ɾ/ | Approved |
+| `l` | /l/ | Approved |
 
-`m`, `b`, `c`, `d`, `f`, `g`, `j`, `p`, `t`, `v`, `x`, and `z` were not proposed as codas. They are not rejected.
+`m`, `b`, `c`, `d`, `f`, `g`, `j`, `p`, `t`, `v`, `x`, and `z` are not approved as single codas.
 
-For every consonant, these positions are still open:
+These positions stay open:
 
-- End of a syllable.
-- End of a word.
-- Before another consonant, except the approved `ng` and the rejected `xc`.
-- A morphological boundary.
+- Which consonants may begin a syllable.
+- A coda consonant before another consonant, except `n` in the approved sequence `ng` and `s` in the approved sequence `sc`.
+- A consonant at a morphological boundary.
 
-`ng` is a sequence of two consonants. It is not a fifth single coda consonant.
+`ng` and `sc` are sequences of two consonants. They are not extra single codas. `r` and `l` are not approved before another consonant.
 
 ## 7. Syllable boundaries
 
@@ -181,10 +178,11 @@ A checker can already do only this:
 - Reject a vocabulary string that contains a letter outside the 22.
 - Reject `xc` anywhere.
 - Accept `ng` as /n/ + /g/ and `sc` as /s/ + /k/ when some larger rule has allowed that place.
+- Accept one of `n`, `s`, `r`, or `l` as a single coda after a simple nucleus.
 - Pronounce every other letter with the single phoneme in `alphabet.md`.
 - Ignore stress and vowel length.
 
-A checker cannot yet accept or reject a full syllable, an onset, a coda, or a word.
+A checker cannot yet accept or reject a full word, an onset, or a syllable that omits the onset or the coda. Whether those omissions are legal is still open.
 
 ## 11. Design criteria
 
@@ -205,7 +203,7 @@ The language favors structures that are predictable and easy to distinguish. Unn
 - May a syllable omit the onset?
 - May a syllable omit the coda?
 - Which consonants may appear in the onset?
-- Which consonants may appear in the coda? The proposals `n`, `s`, `r`, and `l` are not approved.
+- Which consonants may appear in the coda besides the approved single codas `n`, `s`, `r`, and `l`?
 - Which consonant sequences are permitted besides `ng` and `sc`?
 - May the onset contain more than one consonant?
 - May the coda contain more than one consonant?
@@ -233,4 +231,4 @@ The syllable specification will be considered complete when:
 
 ---
 
-**Current status:** `ng` (/n/ + /g/) and `sc` (/s/ + /k/) are permitted sequences. `xc` is rejected. Simple nuclei are the six vowels. Onset, coda, other sequences, boundaries, and nasal spelling are not approved.
+**Current status:** `ng` (/n/ + /g/) and `sc` (/s/ + /k/) are permitted sequences. `xc` is rejected. Simple nuclei are the six vowels. Single codas `n`, `s`, `r`, and `l` are approved. Onset, other codas, other sequences, boundaries, and nasal spelling are not approved.

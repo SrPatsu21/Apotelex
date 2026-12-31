@@ -360,6 +360,8 @@ Investigate:
 
 Research must distinguish between interventions with demonstrated benefits and design assumptions that have not been validated.
 
+Phase 3 of that research is complete in `research/phase3_reading_accessibility.md`. A special font is not part of the language. Letter spacing, when increased, is increased together with word spacing. That is a display rule.
+
 ---
 
 # 4. Source Languages
@@ -859,7 +861,7 @@ The project should follow a strict development sequence.
 |---|---|---|
 | 1 | Define project philosophy | In progress |
 | 2 | Research ambiguity-free languages and formal grammars | Complete. See `research/phase2_ambiguity_references.md` |
-| 3 | Research dyslexia and reading accessibility | Pending |
+| 3 | Research dyslexia and reading accessibility | Complete. See `research/phase3_reading_accessibility.md` |
 | 4 | Define semantic rules | Pending |
 | 5 | Define grammatical rules | Pending |
 | 6 | Define morphology and affix system | Pending |

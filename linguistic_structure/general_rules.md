@@ -296,7 +296,7 @@ General linguistic rules must be evaluated for their effect on:
 
 The project should favor regularity and predictability, but must not assume that simplicity alone guarantees accessibility.
 
-Practical testing and research are required.
+The reading research is in `research/phase3_reading_accessibility.md`. A special font is not part of the language. Wider letter spacing, if used, is paired with wider word spacing. That is a display rule. A reading benefit is not claimed before a test.
 
 ## 11. Open Decisions
 
